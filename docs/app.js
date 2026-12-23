@@ -100,7 +100,6 @@ function scoreboard(view) {
 }
 
 function findings(view) {
-  const info = view.findings.filter(f => f.level === 'info');
   return h('section', {},
     LEVELS.map(([level, sign, title]) => {
       const items = view.findings.filter(f => f.level === level);
@@ -115,8 +114,6 @@ function findings(view) {
           h('details', {}, h('summary', {}, 'Explain this'), h('p', {}, f.text))))),
       ];
     }),
-    info.length > 0 && [h('h3', { class: 'level' }, icon('info'), 'Good to know'),
-      info.map(f => h('details', {}, h('summary', {}, f.title), h('p', {}, f.text), f.ask && h('p', { class: 'ask' }, icon('ask'), f.ask)))],
     view.rule && h('p', { class: 'check muted' }, `Why these items? ${view.rule}`));
 }
 
