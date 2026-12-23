@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from contacting any other site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Board finance guide</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Board finance guide</h1>
+  <div class="actions">
+    <button type="button" id="print" hidden>Print</button>
+    <button type="button" id="clear" hidden>Clear reports</button>
+  </div>
+</header>
+<main>
+  <section id="upload" aria-labelledby="upload-title">
+    <h2 id="upload-title">Open your board’s finance PDFs</h2>
+    <p>You will see what the numbers say, what to look into, and what to ask.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf" multiple>
+      <span class="big" data-icon="file"></span>
+      <strong>Choose PDFs</strong>
+      <span>or drop them here</span>
+    </label>
+    <ul class="kinds">
+      <li data-icon="target"><b>Budget v Actual</b> Are we on budget? Add earlier ones to see trends.</li>
+      <li data-icon="bank"><b>Cash Flow</b> Can we pay our bills?</li>
+      <li data-icon="calendar"><b>Yearly budget</b> What is the plan? Add last year’s to compare.</li>
+    </ul>
+    <p class="private" data-icon="lock">Your PDFs stay on this device. They are read inside this page, never uploaded, and forgotten when you close or reload it.</p>
+  </section>
+  <ul id="status" role="status"></ul>
+  <div id="tabs" role="tablist" aria-label="Reports" hidden></div>
+  <div id="report" role="tabpanel" tabindex="-1" hidden></div>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<noscript>This page needs JavaScript to read your PDF.</noscript>
+</body>
+</html>

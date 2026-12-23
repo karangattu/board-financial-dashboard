@@ -1,0 +1,6 @@
+# Real financial reports must never be committed: this repo is public.
+*.[pP][dD][fF]
+
+.claude/
+node_modules/
+.DS_Store
