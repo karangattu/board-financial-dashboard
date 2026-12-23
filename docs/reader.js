@@ -122,14 +122,6 @@ async function repair(pages, report) {
   }
 }
 
-function preview(canvas) {
-  const small = newCanvas(1600, Math.round(canvas.height * 1600 / canvas.width));
-  const ctx = small.getContext('2d');
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(canvas, 0, 0, small.width, small.height);
-  return small;
-}
-
 export async function readPdf(file, onProgress = () => {}) {
   onProgress('Opening the PDF');
   let pdf;
@@ -163,7 +155,7 @@ export async function readPdf(file, onProgress = () => {}) {
         found = await ocrWords(clean);
       }
       for (const w of found) words.push({ ...w, y0: w.y0 + top, y1: w.y1 + top });
-      pages.push({ top, clean, preview: preview(canvas) });
+      pages.push({ top, clean });
       top += canvas.height;
     }
     if (!words.length) throw new Error('No text could be found in this PDF.');
@@ -173,7 +165,6 @@ export async function readPdf(file, onProgress = () => {}) {
       await repair(pages, report);
     }
     report.file = file.name;
-    report.pages = pages.map(p => p.preview);
     return report;
   } finally {
     await pdf.loadingTask.destroy();

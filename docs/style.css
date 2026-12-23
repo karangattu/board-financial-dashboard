@@ -149,19 +149,7 @@ section details p { padding-bottom: 8px; }
 
 details { border-top: 1px solid var(--line); margin-top: 0; }
 details:last-child { border-bottom: 1px solid var(--line); }
-.more { margin-top: 48px; }
 summary { padding: 14px 0; cursor: pointer; font-weight: 600; }
-.scroll { overflow-x: auto; margin-bottom: 20px; }
-table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-th, td { border-top: 1px solid var(--line); padding: 2px 6px; text-align: right; }
-th { font-weight: 500; vertical-align: bottom; }
-th:first-child { text-align: left; min-width: 210px; position: sticky; left: 0; background: var(--page); }
-tr.sum th, tr.sum input { font-weight: 700; }
-td input { width: 86px; font: inherit; text-align: right; color: inherit; background: none; border: 1px solid transparent; border-radius: 4px; padding: 5px 4px; }
-td input:hover { border-color: var(--axis); }
-td input.suspect { background: var(--bad-bg); border-color: var(--bad); }
-canvas { display: block; width: 100%; height: auto; margin-bottom: 16px; border: 1px solid var(--line); }
-.words dt { font-weight: 600; } .words dd { margin: 0 0 12px; max-width: 68ch; }
 
 @media (max-width: 760px) {
   h2 { font-size: 25px; } .headline { font-size: 19px; }
@@ -213,7 +201,7 @@ canvas { display: block; width: 100%; height: auto; margin-bottom: 16px; border:
 @keyframes nudge { 25% { rotate: -9deg; } 75% { rotate: 9deg; } }
 
 @media print {
-  .top, #upload, #tabs, #status, .more, #tip { display: none !important; }
+  .top, #upload, #tabs, #status, #tip { display: none !important; }
   h3, .flow-heads, .small-note, .legend, .bar-group { break-after: avoid; } .chart:has(.flow, .plot, .area, .trends) { break-inside: avoid; }
   body { font-size: 12px; } .card, .bar-row, .plot { break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }

@@ -1,6 +1,6 @@
 // Screen only: takes PDFs, shows what insights.js says. Nothing is stored or sent.
 import { readPdf } from './reader.js';
-import { COLUMNS, checkReport, parseNumber } from './report.js';
+import { checkReport } from './report.js';
 import { explain } from './insights.js';
 import { h, icon, CHARTS, bulletKey, gauge, mini, animate } from './charts.js';
 
@@ -58,7 +58,6 @@ function render() {
     },
   }, explain(r, reports.filter(o => o !== r)).tab)));
 
-  const opened = new Set([...$('report').querySelectorAll('.more details[open]')].map(d => d.id));
   const view = explain(current, reports.filter(r => r !== current));
   const problems = checkReport(current);
   $('report').replaceChildren(...[
@@ -68,8 +67,7 @@ function render() {
     scoreboard(view),
     problems.length
       ? h('p', { class: 'check warn', role: 'alert' }, h('b', {}, '⚠ Some numbers may be wrong. '),
-        `${problems.length} total${problems.length > 1 ? 's' : ''} in this report did not add up. Compare the highlighted cells with the PDF and correct them before you rely on this page. `,
-        h('a', { href: '#numbers', onclick: () => { $('numbers').open = true; } }, 'Check the numbers'))
+        `${problems.length} total${problems.length > 1 ? 's' : ''} in this report did not add up. Check this page against the PDF before you rely on it.`)
       : h('p', { class: 'check muted' }, '✓ The numbers were read from the PDF, and its totals add up.'),
     view.gauge && gauge(view.gauge),
     h('dl', { class: 'tiles' }, view.tiles.map(t => h('div', {},
@@ -81,13 +79,8 @@ function render() {
     view.key === 'bullet' && bulletKey(),
     findings(view),
     view.charts.map(c => h('section', { class: 'chart' }, h('h3', {}, c.title), c.note && h('p', { class: 'muted' }, c.note), CHARTS[c.kind](c))),
-    h('div', { class: 'more' },
-      h('details', { id: 'numbers', open: opened.has('numbers') ? '' : null }, h('summary', {}, 'All the numbers'),
-        h('p', { class: 'muted' }, 'You can correct a number here if it does not match the PDF. The page updates at once. The PDF itself does not change.'), numbers(problems)),
-      h('details', { id: 'original', open: opened.has('original') ? '' : null }, h('summary', {}, 'The original PDF'), current.pages),
-      h('details', { id: 'words', open: opened.has('words') ? '' : null }, h('summary', {}, 'What the words mean'), h('dl', { class: 'words' }, WORDS.map(([t, d]) => [h('dt', {}, t), h('dd', {}, d)])))),
   ].flat().filter(Boolean));
-  // Only the first look at a report moves. Corrections and resizing do not replay it.
+  // Only the first look at a report moves. Resizing does not replay it.
   motion?.disconnect();
   motion = current.shown ? null : animate($('report'));
   current.shown = true;
@@ -126,41 +119,6 @@ function findings(view) {
       info.map(f => h('details', {}, h('summary', {}, f.title), h('p', {}, f.text), f.ask && h('p', { class: 'ask' }, icon('ask'), f.ask)))],
     view.rule && h('p', { class: 'check muted' }, `Why these items? ${view.rule}`));
 }
-
-// ------------------------------------------------------------------- numbers
-
-function numbers(problems) {
-  const suspect = new Set(problems.flatMap(p => p.cells.map(([r, c]) => r.cells[c])));
-  const heads = COLUMNS[current.type];
-  const plain = n => n < 0 ? `(${(-n).toLocaleString('en-US')})` : n.toLocaleString('en-US');
-  return h('div', { class: 'scroll' }, h('table', {},
-    h('thead', {}, h('tr', {}, h('th', {}, 'Line in the report'), heads.map(c => h('th', { scope: 'col' }, c)))),
-    h('tbody', {}, current.rows.map(r => h('tr', { class: /^(revenue|expense|net|cashEnd|cashTotal)/.test(r.kind) ? 'sum' : null },
-      h('th', { scope: 'row' }, [r.code, r.label].filter(Boolean).join(' ')),
-      r.cells.map((cell, c) => h('td', {}, h('input', {
-        value: cell.value === null ? '' : plain(cell.value), 'aria-label': `${r.label}, ${heads[c]}`, class: suspect.has(cell) ? 'suspect' : null, inputmode: 'text',
-        onchange: e => {
-          const n = parseNumber(e.target.value);
-          if (n === null) { e.target.value = cell.value === null ? '' : plain(cell.value); return; }
-          cell.value = n;
-          render();
-        },
-      }))))))));
-}
-
-const WORDS = [
-  ['Budget', 'The plan for what will come in and go out, agreed before the year starts.'],
-  ['Actual', 'What really came in or went out.'],
-  ['Year to date (YTD)', 'From January 1 up to the date of the report.'],
-  ['Over / (Under)', 'The difference between actual and budget. A number in brackets, like (5,000), is below zero.'],
-  ['Net operating revenue', 'Money in minus money out for day-to-day work. Above zero means more came in than went out.'],
-  ['Net revenue', 'The same, plus gains or losses from investments and the endowment.'],
-  ['Cash basis', 'Money is counted on the day it is received or paid. A budget report often counts it when it is earned or owed, so the two can differ.'],
-  ['Reserves', 'Savings the organization keeps for hard times.'],
-  ['Endowment', 'Money given to be kept and invested. Often only part of it can be spent.'],
-  ['Restricted funds', 'Gifts that may only be used for the purpose the donor chose.'],
-  ['In-kind', 'A gift of goods or services instead of money.'],
-];
 
 // ------------------------------------------------------------------- events
 

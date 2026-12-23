@@ -6,14 +6,14 @@
 <!-- The browser itself blocks this page from contacting any other site. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
-<title>Board finance guide</title>
+<title>Finance dashboard</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 <header class="top">
-  <h1>Board finance guide</h1>
+  <h1>Finance dashboard</h1>
   <div class="actions">
     <button type="button" id="print" hidden>Print</button>
     <button type="button" id="clear" hidden>Clear reports</button>
@@ -21,7 +21,7 @@
 </header>
 <main>
   <section id="upload" aria-labelledby="upload-title">
-    <h2 id="upload-title">Open your board’s finance PDFs</h2>
+    <h2 id="upload-title">Open your finance PDFs</h2>
     <p>You will see what the numbers say, what to look into, and what to ask.</p>
     <label class="drop" id="drop">
       <input type="file" id="file" accept="application/pdf,.pdf" multiple>
