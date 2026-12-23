@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icon: Lucide chart-no-axes-column-increasing (ISC licence, see vendor/LICENSE-lucide.txt) -->
+  <rect width="64" height="64" rx="14" fill="#257de0"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(12 12) scale(1.66667)">
+    <path d="M5 21v-6"/>
+    <path d="M12 21V3"/>
+    <path d="M19 21V9"/>
+  </g>
+</svg>
